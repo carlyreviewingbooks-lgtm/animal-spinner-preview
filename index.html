@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Totems Preview</title>
+<style>
+  body {
+    margin: 0;
+    background: #0a0612 url('home-background.jpg') center/cover no-repeat fixed;
+    color: #f5e6c8;
+    font-family: 'Georgia', serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  h1 { color: #d4af37; text-align: center; font-size: 2.2rem; text-shadow: 2px 2px 8px rgba(0,0,0,0.7); }
+  .home, .spinner { text-align: center; max-width: 520px; background: rgba(10, 6, 18, 0.78); padding: 30px 25px; border-radius: 20px; border: 2px solid #d4af37; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+  button { background: linear-gradient(145deg, #d4af37, #b8860b); color: #0a0612; border: none; padding: 14px 32px; font-size: 18px; border-radius: 40px; cursor: pointer; margin: 20px; font-weight: bold; box-shadow: 0 4px 15px rgba(212,175,55,0.5); }
+  .wheel-container { position: relative; width: 280px; height: 280px; margin: 25px auto; }
+  .wheel { width: 100%; height: 100%; background: url('spinning-wheel.jpg') center/cover no-repeat; border-radius: 50%; border: 6px solid #d4af37; box-shadow: 0 0 30px rgba(212,175,55,0.6); transition: transform 3.5s cubic-bezier(0.2, 0.8, 0.3, 1); }
+  .wheel.spinning { transform: rotate(1980deg); }
+  .pointer { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 28px solid #d4af37; z-index: 10; }
+  #card { margin-top: 30px; background: rgba(20, 14, 34, 0.92); border: 3px solid #d4af37; border-radius: 16px; padding: 20px; max-width: 420px; }
+  #card img { width: 100%; max-width: 340px; border-radius: 12px; margin-bottom: 15px; border: 2px solid #d4af37; }
+  #animal-name { font-size: 28px; color: #d4af37; margin: 10px 0; }
+  #meaning { font-size: 16px; line-height: 1.7; text-align: left; white-space: pre-line; }
+  .hidden { display: none; }
+  .credit { font-size: 0.95rem; margin: 15px 0; }
+</style>
+</head>
+<body>
+<div class="home" id="home">
+  <h1>Animal Totem Spinner</h1>
+  <div class="wheel-container"><div class="pointer"></div><div class="wheel" id="wheel"></div></div>
+  <p class="credit">Preview version – 5 animals only<br>Full version available after purchase</p>
+  <button onclick="startApp()">BEGIN</button>
+</div>
+<div class="spinner hidden" id="spinner">
+  <h1>Your Animal Totem</h1>
+  <button onclick="spin()">SPIN AGAIN</button>
+  <div id="card" class="hidden">
+    <img id="animal-img" src="" alt="Animal">
+    <div id="animal-name"></div>
+    <div id="meaning"></div>
+  </div>
+</div>
+<script>
+const totems = [
+  { name: "Wolf", meaning: "The wolf represents loyalty with the correct balance of independence. They are noted for their perseverance and spirit. They are associated with success and freedom. They are also seen as wise teachers of new ideas, and are pathfinders. They also represent camaraderie. They are also noted for being highly decisive.", image: "wolf.jpg" },
+  { name: "Owl", meaning: "Owls are known as being clairvoyants. They are respected for their wisdom and the knowledge they hold. They are seen as omens that can initiate spiritual awakening. They are noted for their insight and also have the ability to be deceptive if necessary.", image: "owl.jpg" },
+  { name: "Butterfly", meaning: "Butterflies symbolize the magic of metamorphosis. They therefore represent transformation and persistence. Due to their beauty, they represent joy and harmony. They are also associated with the willingness to accept change. They therefore also represent balance.", image: "butterfly.jpg" },
+  { name: "Bear", meaning: "Bears are strongly associated with self-preservation, will-power, sovereignty, courage and physical strength. Their gentle natures represent healing and love. Bears are known for being industrious and introspective. They are also respected as guardians.", image: "bear.jpg" },
+  { name: "Deer", meaning: "The deer is one of the only animals that fully represents compassion, gentleness, kindness and grace. They are associated with subtlety, peace, innocence and the beauty of nature. They are also associated with the power of the intellect and femininity.", image: "deer.jpg" }
+];
+function startApp() {
+  document.getElementById('wheel').classList.add('spinning');
+  setTimeout(() => {
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('spinner').classList.remove('hidden');
+    spin();
+  }, 3500);
+}
+function spin() {
+  const card = document.getElementById('card');
+  card.classList.add('hidden');
+  setTimeout(() => {
+    const totem = totems[Math.floor(Math.random() * totems.length)];
+    document.getElementById('animal-img').src = totem.image;
+    document.getElementById('animal-name').textContent = totem.name;
+    document.getElementById('meaning').textContent = totem.meaning;
+    card.classList.remove('hidden');
+  }, 400);
+}
+</script>
+</body>
+</html>
